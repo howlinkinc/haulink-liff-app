@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Haulink LIFF App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <h1>Haulink LIFF App</h1>
+  <pre id="result">Loading...</pre>
+
+  <script>
+    const GAS_API_URL = "https://script.google.com/macros/s/【YOUR_GAS_EXEC_URL】/exec";
+
+    fetch(GAS_API_URL)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("result").textContent =
+          JSON.stringify(data, null, 2);
+      })
+      .catch(err => {
+        document.getElementById("result").textContent =
+          "API Error: " + err;
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
